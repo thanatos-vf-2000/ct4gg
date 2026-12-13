@@ -7,10 +7,11 @@
  * @category  PHP
  * @package   CT4GGPlugin
  * @author    Franck VANHOUCKE <ct4gg@ginkgos.net>
- * @copyright 2021-2023 Copyright 2023, Inc. All rights reserved.
+ * @copyright 2021-2026 Copyright 2026, Inc. All rights reserved.
  * @license   GNU General Public License version 2 or later
- * @version   1.6.2 GIT:https://github.com/thanatos-vf-2000/ct4gg
+ * @version   1.7.0 GIT:https://github.com/thanatos-vf-2000/ct4gg
  * @link      https://ginkgos.net
+ * @since	  1.6.2
  */
 namespace CT4GG\Api;
 

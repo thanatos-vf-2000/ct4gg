@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Custom Tools For GinkGos - Plugin\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-09-10 08:23+0000\n"
-"PO-Revision-Date: 2026-07-05 16:52+0000\n"
+"PO-Revision-Date: 2026-12-13 11:39+0000\n"
 "Last-Translator: \n"
 "Language-Team: Français\n"
 "Language: fr_FR\n"
@@ -15,7 +15,7 @@ msgstr ""
 "X-Loco-Version: 2.8.5; wp-7.0; php-8.3.6\n"
 "X-Domain: ct4gg"
 
-#: inc/Core/Check/PhpVersionCheck.php:82
+#: inc/Core/Check/PhpVersionCheck.php:83
 #, php-format
 msgid ""
 " for instructions on how to download a previous version of this plugin "
@@ -24,15 +24,19 @@ msgstr ""
 " pour obtenir des instructions sur la façon de télécharger une version "
 "antérieure de ce plugin compatible avec PHP %2s."
 
-#: templates-part/htaccess/tab-content.php:57
-#: templates-part/robots/tab-content.php:57
-#: templates-part/humans/tab-content.php:57
-#: templates-part/security/tab-content.php:58
-#: templates-part/llms/tab-content.php:57
+#: templates-part/htaccess/tab-content.php:60
+#: templates-part/robots/tab-content.php:60
+#: templates-part/humans/tab-content.php:60
+#: templates-part/security/tab-content.php:61
+#: templates-part/llms/tab-content.php:60
 msgid " updated on "
 msgstr " mis à jour le "
 
-#: inc/Core/Check/PhpVersionCheck.php:80
+#: templates-part/wpconfig/tab-content.php:71
+msgid " — modifié le "
+msgstr " - modifié le "
+
+#: inc/Core/Check/PhpVersionCheck.php:81
 msgid "\"What version of PHP Does Support?\""
 msgstr "\"Quelle version de PHP est supportée ?\""
 
@@ -60,11 +64,15 @@ msgstr "$_POST error (ct4gg-security-ko)"
 msgid "%"
 msgstr "%"
 
-#: inc/Ui/AdminAjax.php:95
+#: templates-part/wpconfig/tab-content.php:142
+msgid "(définie)"
+msgstr "(définie)"
+
+#: inc/Ui/AdminAjax.php:96
 msgid ", check with your host support for more details."
 msgstr ", pour plus d'informations, consultez le support de votre hébergeur."
 
-#: inc/Ui/AdminAjax.php:72
+#: inc/Ui/AdminAjax.php:73
 msgid ""
 "<br />Invalid WP_HTTP_Requests_Response object. The wp_remote_head() "
 "returned an invalid Response, check with your host support for more details."
@@ -73,7 +81,7 @@ msgstr ""
 "wp_remote_head() a retourné une réponse invalide, vérifiez avec le support "
 "de votre hébergeur pour plus de détails."
 
-#: inc/Ui/AdminAjax.php:60
+#: inc/Ui/AdminAjax.php:61
 msgid ""
 "<br />Unable to parse the site Headers. The wp_remote_head() returned an "
 "invalid Response, check with your host support for more details.  Unable to "
@@ -84,7 +92,7 @@ msgstr ""
 "de votre hébergeur pour plus de détails.  Impossible d'identifier les en-"
 "têtes de votre site."
 
-#: inc/Ui/AdminAjax.php:88
+#: inc/Ui/AdminAjax.php:89
 msgid ""
 "<br />Unable to parse the site Headers. The wp_remote_head() returns a 401 "
 "error code, the request could not be authenticated. Does the site use an "
@@ -94,7 +102,7 @@ msgstr ""
 "wp_remote_head() renvoie un code d'erreur 401, la requête n'a pas pu être "
 "authentifiée. Le site utilise-t-il un mot de passe httpd ?"
 
-#: inc/Ui/AdminAjax.php:80
+#: inc/Ui/AdminAjax.php:81
 msgid ""
 "<br />Unable to parse the site Headers. The wp_remote_head() returns invalid "
 "Response Code, check with your host support for more details."
@@ -103,7 +111,7 @@ msgstr ""
 "wp_remote_head() renvoie un code de réponse invalide, vérifiez avec le "
 "support de votre hébergeur pour plus de détails."
 
-#: inc/Ui/AdminAjax.php:95
+#: inc/Ui/AdminAjax.php:96
 msgid ""
 "<br />Unable to parse the site Headers. The wp_remote_head() returns wrong "
 "Response Code"
@@ -111,7 +119,7 @@ msgstr ""
 "<br />Impossible d'analyser les en-têtes du site. La fonction "
 "wp_remote_head() renvoie un code de réponse erroné."
 
-#: assets/headers-sec.php:63
+#: assets/headers-sec.php:66
 msgid ""
 "A policy that controls how much information is shared through the HTTP "
 "referrer header. Helps to protect user privacy."
@@ -120,17 +128,17 @@ msgstr ""
 "de l'en-tête HTTP referrer. Elle permet de protéger la vie privée des "
 "utilisateurs."
 
-#: templates-part/admin/tab-content.php:91 templates-part/admin/nav-tabs.php:22
+#: templates-part/admin/tab-content.php:94 templates-part/admin/nav-tabs.php:25
 msgid "About"
 msgstr "À propos"
 
-#: assets/headers-sec.php:21
+#: assets/headers-sec.php:24
 msgid "Allows a server to declare an embedder policy for a given document."
 msgstr ""
 "Permet à un serveur de déclarer une politique d'intégration pour un document "
 "donné."
 
-#: assets/headers-sec.php:51
+#: assets/headers-sec.php:54
 msgid ""
 "Allows sites to opt in to reporting and/or enforcement of Certificate "
 "Transparency requirements, which prevents the use of misissued certificates "
@@ -144,7 +152,7 @@ msgstr ""
 "Lorsqu'un site active l'en-tête Expect-CT, il demande à Chrome de vérifier "
 "que tout certificat pour ce site apparaît dans les journaux CT publics."
 
-#: assets/headers-sec.php:45
+#: assets/headers-sec.php:48
 msgid ""
 "Allows web developers to experiment with policies by monitoring, but not "
 "enforcing, their effects. These violation reports consist of JSON documents "
@@ -154,24 +162,49 @@ msgstr ""
 "leurs effets, mais sans les appliquer. Ces rapports de violation consistent "
 "en des documents JSON envoyés via une requête HTTP POST à l'URI spécifié."
 
-#: inc/Theme/Login/Sections/02-Background.php:11
+#: templates-part/wpconfig/nav-tabs.php:25
+msgid "Aperçu wp-config.php"
+msgstr "Aperçu wp-config.php"
+
+#: templates-part/wpconfig/tab-content.php:59
+msgid "Appliquer les options au wp-config.php"
+msgstr "Appliquer les options au wp-config.php"
+
+#: templates-part/wpconfig/tab-content.php:38
+#: templates-part/wpconfig/tab-content.php:111
+msgid "Attention :"
+msgstr "Attention :"
+
+#: templates-part/wpconfig/tab-content.php:146
+msgid "Aucune clé de salage trouvée dans le fichier."
+msgstr "Aucune clé de salage trouvée dans le fichier."
+
+#: templates-part/wpconfig/tab-content.php:164
+msgid ""
+"Aucune sauvegarde trouvée. Les sauvegardes sont créées automatiquement à "
+"chaque modification."
+msgstr ""
+"Aucune sauvegarde trouvée. Les sauvegardes sont créées automatiquement à "
+"chaque modification."
+
+#: inc/Theme/Login/Sections/02-Background.php:19
 msgid "Background"
 msgstr "Arrière-plan"
 
-#: inc/Theme/Login/Sections/03-Form.php:17
-#: inc/Theme/Login/Sections/02-Background.php:17
+#: inc/Theme/Login/Sections/03-Form.php:25
+#: inc/Theme/Login/Sections/02-Background.php:25
 msgid "Background Color"
 msgstr "Couleur d'arrière-plan"
 
-#: inc/Theme/Login/Sections/02-Background.php:26
+#: inc/Theme/Login/Sections/02-Background.php:34
 msgid "Background Image"
 msgstr "Image en arrière-plan"
 
-#: inc/Theme/Login/Sections/02-Background.php:56
+#: inc/Theme/Login/Sections/02-Background.php:64
 msgid "Background Repeat"
 msgstr "Répétition de l'arrière-plan"
 
-#: inc/Theme/Login/Sections/02-Background.php:34
+#: inc/Theme/Login/Sections/02-Background.php:42
 msgid "Background Size"
 msgstr "Taille de l'arrière-plan"
 
@@ -201,56 +234,90 @@ msgstr "Le fichier de sauvegarde robots.txt a échoué. "
 msgid "backup file security.txt failed. "
 msgstr "Le fichier de sauvegarde security.txt a échoué. "
 
-#: inc/Theme/Login/Sections/03-Form.php:26
+#: inc/Pages/WpConfig.php:110
+msgid "Base de données"
+msgstr "Base de données"
+
+#: inc/Theme/Login/Sections/03-Form.php:34
 msgid "Border Color"
 msgstr "Couleur de la bordure"
 
-#: inc/Theme/Login/Sections/03-Form.php:44
+#: inc/Theme/Login/Sections/03-Form.php:52
 msgid "Button Background"
 msgstr "Fond du bouton"
 
-#: inc/Theme/Login/Sections/03-Form.php:53
+#: inc/Theme/Login/Sections/03-Form.php:61
 msgid "Button Background (Hover)"
 msgstr "Fond du bouton (survol)"
 
-#: inc/Theme/Login/Sections/03-Form.php:62
+#: inc/Theme/Login/Sections/03-Form.php:70
 msgid "Button Text Color"
 msgstr "Couleur de texte du bouton"
 
-#: assets/headers-cache.php:20
+#: assets/headers-cache.php:23
 msgid "Cache Control"
 msgstr "Contrôle du cache"
 
-#: templates-part/header/tab-content.php:90
-#: templates-part/header/nav-tabs.php:22
+#: templates-part/header/tab-content.php:93
+#: templates-part/header/nav-tabs.php:25
 msgid "Cache headers"
 msgstr "Cache headers"
 
-#: inc/Ui/Post.php:97
+#: inc/Api/FileWpConfig.php:216
+msgid "Cannot read wp-config.php."
+msgstr "Impossible de lire le fichier wp-config.php."
+
+#: inc/Ui/Post.php:98
 msgid "characters."
 msgstr "characters."
 
-#: templates-part/header/tab-content.php:105
+#: templates-part/header/tab-content.php:108
 msgid "Check Current Headers Cache"
 msgstr "Vérifier le cache des en-têtes actuels"
 
-#: templates-part/header/tab-content.php:72
+#: templates-part/header/tab-content.php:75
 msgid "Check Current Headers Information"
 msgstr "Vérifier les informations de l'en-tête actuel"
 
-#: templates-part/header/tab-content.php:39
+#: templates-part/header/tab-content.php:42
 msgid "Check Current Headers Security"
 msgstr "Vérifier les en-têtes actuels Sécurité"
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:265
+#: templates-part/wpconfig/tab-content.php:135
+msgid "Clés actuelles dans wp-config.php"
+msgstr "Clés actuelles dans wp-config.php"
+
+#: inc/Pages/WpConfig.php:104 templates-part/wpconfig/nav-tabs.php:31
+msgid "Clés de salage"
+msgstr "Clés de salage"
+
+#: assets/messages/wpconfig.php:22
+msgid "Clés de salage régénérées. Tous les utilisateurs ont été déconnectés."
+msgstr "Clés de salage régénérées. Tous les utilisateurs ont été déconnectés."
+
+#: inc/Api/Callbacks/ManagerCallbacks.php:316
 msgid "Color:"
 msgstr "Couleur: "
 
-#: inc/Ui/Post.php:97
+#: inc/Ui/Post.php:98
 msgid "Comments must contain at least "
 msgstr "Les commentaires doivent contenir au moins "
 
-#: assets/headers-sec.php:39
+#: templates-part/wpconfig/tab-content.php:90
+msgid ""
+"Configurez les options ci-dessous puis cliquez sur \"Enregistrer les "
+"réglages\". Revenez ensuite sur l onglet \"Aperçu\" et cliquez \"Appliquer "
+"les options au wp-config.php\" pour écrire les constantes dans le fichier."
+msgstr ""
+"Configurez les options ci-dessous puis cliquez sur \"Enregistrer les "
+"réglages\". Revenez ensuite sur l onglet \"Aperçu\" et cliquez \"Appliquer "
+"les options au wp-config.php\" pour écrire les constantes dans le fichier."
+
+#: templates-part/wpconfig/tab-content.php:140
+msgid "Constante"
+msgstr "Constante"
+
+#: assets/headers-sec.php:42
 msgid "Controls resources the user agent is allowed to load for a given page."
 msgstr "Controls resources the user agent is allowed to load for a given page."
 
@@ -272,7 +339,7 @@ msgstr "Copie du fichier avec succès."
 msgid "Copy file: "
 msgstr "Copie du fichier:"
 
-#: assets/headers-sec.php:99
+#: assets/headers-sec.php:102
 msgid ""
 "Created for browsers equipped with XSS filters, this non-standard header was "
 "intended as a way to control the filtering functionality."
@@ -280,11 +347,11 @@ msgstr ""
 "Créé pour les navigateurs équipés de filtres XSS, cet en-tête non standard a "
 "été conçu comme un moyen de contrôler la fonctionnalité de filtrage."
 
-#: templates-part/admin/tab-content.php:93
+#: templates-part/admin/tab-content.php:96
 msgid "Credit"
 msgstr "Credit"
 
-#: inc/Ui/Admin.php:93
+#: inc/Ui/Admin.php:94
 msgid "CT4GG"
 msgstr "CT4GG"
 
@@ -292,11 +359,11 @@ msgstr "CT4GG"
 msgid "ct4gg"
 msgstr "ct4gg"
 
-#: inc/Theme/Login/Sections/02-Background.php:42
+#: inc/Theme/Login/Sections/02-Background.php:50
 msgid "Custom"
 msgstr "Personnalisé"
 
-#: inc/Theme/Login/Sections/02-Background.php:48
+#: inc/Theme/Login/Sections/02-Background.php:56
 msgid "Custom Size"
 msgstr "Taille personnalisée"
 
@@ -307,11 +374,11 @@ msgid "Customiser Tools For GinkGos - Plugin / Customiser Tools for WordPress."
 msgstr ""
 "Customiser Tools For GinkGos - Plugin / Customiser Tools for WordPress."
 
-#: templates-part/htaccess/tab-content.php:100
-#: templates-part/robots/tab-content.php:98
-#: templates-part/humans/tab-content.php:99
-#: templates-part/security/tab-content.php:101
-#: templates-part/llms/tab-content.php:99
+#: templates-part/htaccess/tab-content.php:113
+#: templates-part/robots/tab-content.php:111
+#: templates-part/humans/tab-content.php:112
+#: templates-part/security/tab-content.php:114
+#: templates-part/llms/tab-content.php:112
 msgid "Delete"
 msgstr "Supprimer"
 
@@ -333,27 +400,27 @@ msgstr "Suppression du fichier réussie."
 msgid "Delete file: "
 msgstr "Supprimer le fichier : "
 
-#: inc/Ui/AdminAjax.php:173
+#: inc/Ui/AdminAjax.php:174
 msgid "Description"
 msgstr "Description"
 
-#: inc/Theme/Login/Sections/04-Other.php:35
+#: inc/Theme/Login/Sections/04-Other.php:43
 msgid "Disable \"Back to Website\"?"
 msgstr "Désactiver \"Retour au site Web\" ?"
 
-#: inc/Theme/Login/Sections/01-Logo.php:17
+#: inc/Theme/Login/Sections/01-Logo.php:25
 msgid "Disable Logo?"
 msgstr "Désactiver le logo ?"
 
-#: inc/Theme/Login/Sections/04-Other.php:26
+#: inc/Theme/Login/Sections/04-Other.php:34
 msgid "Disable Lost Password?"
 msgstr "Désactiver le mot de passe perdu ?"
 
-#: inc/Theme/Login/Sections/04-Other.php:17
+#: inc/Theme/Login/Sections/04-Other.php:25
 msgid "Disable Register Link?"
 msgstr "Disable Register Link ?"
 
-#: assets/headers-sec.php:75
+#: assets/headers-sec.php:78
 msgid ""
 "Disables MIME sniffing and forces browser to use the type given in Content-"
 "Type."
@@ -361,9 +428,9 @@ msgstr ""
 "Désactive le reniflage MIME et force le navigateur à utiliser le type "
 "indiqué dans Content-Type."
 
-#: templates-part/htaccess/nav-tabs.php:20
-#: templates-part/robots/nav-tabs.php:19 templates-part/humans/nav-tabs.php:20
-#: templates-part/security/nav-tabs.php:20 templates-part/llms/nav-tabs.php:19
+#: templates-part/htaccess/nav-tabs.php:23
+#: templates-part/robots/nav-tabs.php:22 templates-part/humans/nav-tabs.php:23
+#: templates-part/security/nav-tabs.php:23 templates-part/llms/nav-tabs.php:22
 msgid "Display"
 msgstr "Afficher"
 
@@ -371,14 +438,18 @@ msgstr "Afficher"
 msgid "Down"
 msgstr "Bas"
 
-#: inc/Ui/Messages.php:59
+#: inc/Api/FileWpConfig.php:211
+msgid "Empty response from WordPress API."
+msgstr "Réponse vide de l'API WordPress."
+
+#: inc/Ui/Messages.php:60
 msgid "Enable New Version for customize login page in the plugin options."
 msgstr ""
 "Activez l'option Nouvelle version pour la personnalisation de la page de "
 "connexion dans les options du plugin."
 
 #. 1: Elementor, 2: Link to plugin review
-#: inc/Ui/Admin.php:92
+#: inc/Ui/Admin.php:93
 #, php-format
 msgid ""
 "Enjoyed %1$s? Please leave us a %2$s rating. We really appreciate your "
@@ -387,99 +458,119 @@ msgstr ""
 "Vous avez apprécié %1$s ? Veuillez nous laisser une note de %2$s. Nous "
 "apprécions vraiment votre soutien !"
 
-#: inc/Ui/AdminAjax.php:64 inc/Ui/AdminAjax.php:73 inc/Ui/AdminAjax.php:81
-#: inc/Ui/AdminAjax.php:89 inc/Ui/AdminAjax.php:96
+#: templates-part/wpconfig/tab-content.php:96
+msgid "Enregistrer les réglages"
+msgstr "Enregistrer les réglages"
+
+#: assets/messages/wpconfig.php:21
+msgid "Erreur lors de la mise à jour de wp-config.php."
+msgstr "Erreur lors de la mise à jour de wp-config.php."
+
+#: assets/messages/wpconfig.php:25
+msgid "Erreur lors de la restauration de la sauvegarde."
+msgstr "Erreur lors de la restauration de la sauvegarde."
+
+#: assets/messages/wpconfig.php:23
+msgid "Erreur lors de la régénération des clés de salage."
+msgstr "Erreur lors de la régénération des clés de salage."
+
+#: inc/Ui/AdminAjax.php:65 inc/Ui/AdminAjax.php:74 inc/Ui/AdminAjax.php:82
+#: inc/Ui/AdminAjax.php:90 inc/Ui/AdminAjax.php:97
 msgid "Error"
 msgstr "Erreur"
 
-#: templates-part/htaccess/tab-content.php:55
-#: templates-part/robots/tab-content.php:55
-#: templates-part/admin/tab-content.php:65
-#: templates-part/humans/tab-content.php:55
-#: templates-part/security/tab-content.php:56
-#: templates-part/llms/tab-content.php:55
+#: templates-part/htaccess/tab-content.php:58
+#: templates-part/robots/tab-content.php:58
+#: templates-part/admin/tab-content.php:68
+#: templates-part/humans/tab-content.php:58
+#: templates-part/security/tab-content.php:59
+#: templates-part/llms/tab-content.php:58
 msgid "Error accessing file."
 msgstr "Erreur d'accès au fichier."
 
 #. Si les informations d'identification ne peuvent pas être obtenues, arrêter ici.
-#: templates-part/htaccess/tab-content.php:39
-#: templates-part/robots/tab-content.php:39
-#: templates-part/admin/tab-content.php:48
-#: templates-part/humans/tab-content.php:39
-#: templates-part/security/tab-content.php:40
-#: templates-part/llms/tab-content.php:40
+#: templates-part/htaccess/tab-content.php:42
+#: templates-part/robots/tab-content.php:42
+#: templates-part/admin/tab-content.php:51
+#: templates-part/humans/tab-content.php:42
+#: templates-part/security/tab-content.php:43
+#: templates-part/llms/tab-content.php:43
 msgid "Error during checking identification."
 msgstr "Erreur lors de la vérification de l'identification."
 
 #. Si la connexion échoue, arrêter ici.
-#: templates-part/htaccess/tab-content.php:45
-#: templates-part/robots/tab-content.php:45
-#: templates-part/admin/tab-content.php:54
-#: templates-part/humans/tab-content.php:45
-#: templates-part/security/tab-content.php:46
-#: templates-part/llms/tab-content.php:46
+#: templates-part/htaccess/tab-content.php:48
+#: templates-part/robots/tab-content.php:48
+#: templates-part/admin/tab-content.php:57
+#: templates-part/humans/tab-content.php:48
+#: templates-part/security/tab-content.php:49
+#: templates-part/llms/tab-content.php:49
 msgid "Error during Initialize global file system."
 msgstr "Erreur lors de l'initialisation du système de fichiers global."
 
-#: assets/headers-cache.php:44
+#: assets/headers-cache.php:47
 msgid "ETag"
 msgstr "ETag"
 
-#: inc/Ui/AdminAjax.php:262
+#: inc/Ui/AdminAjax.php:270
 msgid "Excelent"
 msgstr "Excellent"
 
-#: assets/headers-cache.php:38
+#: assets/headers-cache.php:41
 msgid "Expires"
 msgstr "Expiration"
 
-#: inc/Theme/Login/Sections/04-Other.php:53
+#: inc/Theme/Login/Sections/04-Other.php:61
 msgid "ext Color (Hover)"
 msgstr "ext Couleur (survol)"
 
-#: inc/Ui/AdminAjax.php:253
+#: inc/Ui/AdminAjax.php:261
 msgid "Fair"
 msgstr "Moyen"
 
-#: templates-part/admin/tab-content.php:60
+#: templates-part/wpconfig/tab-content.php:76
+msgid "Fichier wp-config.php introuvable."
+msgstr "Fichier wp-config.php introuvable."
+
+#: templates-part/admin/tab-content.php:63
 msgid "File changelog.txt not found."
 msgstr "Fichier changelog.txt introuvable."
 
-#: templates-part/htaccess/tab-content.php:50
+#: templates-part/htaccess/tab-content.php:53
 msgid "File htaccess.txt not found."
 msgstr "Fichier htaccess.txt introuvable."
 
-#: templates-part/humans/tab-content.php:50
+#: templates-part/humans/tab-content.php:53
 msgid "File humans.txt not found."
 msgstr "Fichier humans.txt introuvable."
 
-#: templates-part/llms/tab-content.php:51
+#: templates-part/llms/tab-content.php:54
 msgid "File llms.txt not found. Click \"Update llms.txt\" to create it."
 msgstr ""
 "Le fichier llms.txt est introuvable. Cliquez sur « Mettre à jour llms.txt » "
 "pour le créer."
 
-#: templates-part/robots/tab-content.php:50
+#: templates-part/robots/tab-content.php:53
 msgid "File robots.txt not found."
 msgstr "File robots.txt not found."
 
-#: templates-part/security/tab-content.php:51
+#: templates-part/security/tab-content.php:54
 msgid "File security.txt not found."
 msgstr "Fichier security.txt introuvable."
 
-#: inc/Theme/Login/Sections/02-Background.php:41
+#: inc/Theme/Login/Sections/02-Background.php:49
 msgid "Fill Screen"
 msgstr "Écran de remplissage"
 
-#: inc/Theme/Login/Sections/02-Background.php:40
+#: inc/Theme/Login/Sections/02-Background.php:48
 msgid "Fit to Screen"
 msgstr "Adaptation à l'écran"
 
-#: assets/headers-sec.php:69
+#: assets/headers-sec.php:72
 msgid "Force communication using HTTPS instead of HTTP."
 msgstr "Forcer la communication en utilisant HTTPS au lieu de HTTP."
 
-#: inc/Theme/Login/Sections/03-Form.php:11
+#: inc/Theme/Login/Sections/03-Form.php:19
 msgid "Form"
 msgstr "Formulaire"
 
@@ -487,29 +578,29 @@ msgstr "Formulaire"
 msgid "Franck VANHOUCKE"
 msgstr "Franck VANHOUCKE"
 
-#: templates-part/header/tab-content.php:27
-#: templates-part/header/tab-content.php:60
-#: templates-part/header/tab-content.php:93
+#: templates-part/header/tab-content.php:30
+#: templates-part/header/tab-content.php:63
+#: templates-part/header/tab-content.php:96
 msgid "go to parameters to enable options."
 msgstr "aller dans les paramètres pour activer les options."
 
-#: inc/Ui/AdminAjax.php:256
+#: inc/Ui/AdminAjax.php:264
 msgid "Good"
 msgstr "Bon"
 
-#: templates-part/support.php:14
+#: templates-part/support.php:23
 msgid "Got a Question an Idea or a Problem?"
 msgstr "Vous avez une question, une idée ou un problème ?"
 
-#: inc/Ui/AdminAjax.php:259
+#: inc/Ui/AdminAjax.php:267
 msgid "Great"
 msgstr "Superbe"
 
-#: inc/Ui/AdminAjax.php:122
+#: inc/Ui/AdminAjax.php:123
 msgid "Header"
 msgstr "Header"
 
-#: inc/Ui/Messages.php:56
+#: inc/Ui/Messages.php:57
 #, php-format
 msgid ""
 "Hey <b>%1$s</b>, %2$s v1.3.0 add a new options for customize login page (New "
@@ -518,7 +609,7 @@ msgstr ""
 "Hey <b>%1$s</b>, %2$s v1.3.0 ajoute une nouvelle option pour personnaliser "
 "la page de connexion (Nouvelle version uniquement), voir %3$s."
 
-#: templates-part/htaccess/tab-content.php:73
+#: templates-part/htaccess/tab-content.php:76
 msgid "Htaccess file(s)"
 msgstr "Fichier(s) Htaccess"
 
@@ -530,13 +621,17 @@ msgstr "https://ginkgos.net/"
 msgid "https://ginkgos.net/plugin/ct4gg/"
 msgstr "https://ginkgos.net/plugin/ct4gg/"
 
-#: templates-part/humans/tab-content.php:73
+#: templates-part/humans/tab-content.php:76
 msgid "Humans.txt file(s)"
 msgstr "Fichier(s) Humans.txt"
 
-#: inc/Core/Check/PhpVersionCheck.php:78
+#: inc/Core/Check/PhpVersionCheck.php:79
 msgid "If this is not possible, please visit the FAQ link titled "
 msgstr "Si cela n'est pas possible, veuillez consulter le lien FAQ intitulé "
+
+#: assets/messages/wpconfig.php:27
+msgid "Impossible de supprimer la sauvegarde."
+msgstr "Impossible de supprimer la sauvegarde."
 
 #: assets/messages/htaccess.php:27
 msgid "impossible to retrieve the variable <strong>ct4gg-htaccess-ko</strong>."
@@ -560,11 +655,11 @@ msgid "impossible to retrieve the variable <strong>ct4gg-security-ko</strong>."
 msgstr ""
 "impossible to retrieve the variable <strong>ct4gg-security-ko</strong>."
 
-#: inc/Ui/Login.php:50
+#: inc/Ui/Login.php:51
 msgid "incorrect!"
 msgstr "incorrect!"
 
-#: assets/headers-sec.php:87
+#: assets/headers-sec.php:90
 msgid ""
 "Indicates whether a browser should be allowed to render a page in a &#60;"
 "frame&#62;, &#60;iframe&#62;, &#60;embed&#62; or &#60;object&#62;"
@@ -572,12 +667,16 @@ msgstr ""
 "Indique si un navigateur doit être autorisé à rendre une page dans un &#60;"
 "frame&#62 ; &#60;iframe&#62 ; &#60;embed&#62 ; ou &#60;object&#62 ;"
 
-#: templates-part/header/tab-content.php:57
-#: templates-part/header/nav-tabs.php:21
+#: templates-part/wpconfig/tab-content.php:46
+msgid "Information :"
+msgstr "Information :"
+
+#: templates-part/header/tab-content.php:60
+#: templates-part/header/nav-tabs.php:24
 msgid "Information headers"
 msgstr "En-têtes d'information"
 
-#: assets/headers-cache.php:32
+#: assets/headers-cache.php:35
 msgid "Last Modified"
 msgstr "Dernière modification"
 
@@ -585,7 +684,27 @@ msgstr "Dernière modification"
 msgid "Left"
 msgstr "Gauche"
 
-#: templates-part/llms/tab-content.php:74
+#: templates-part/wpconfig/tab-content.php:116
+msgid ""
+"Les clés de salage sécurisent les cookies d authentification. Il est "
+"recommandé de les renouveler régulièrement ou après toute compromission "
+"suspectée."
+msgstr ""
+"Les clés de salage sécurisent les cookies d authentification. Il est "
+"recommandé de les renouveler régulièrement ou après toute compromission "
+"suspectée."
+
+#: inc/Api/Callbacks/ManagerCallbacks.php:207
+msgid ""
+"Les clés de salage sécurisent les cookies d'authentification. Utilisez "
+"l'onglet <strong>\"Clés de salage\"</strong> pour les régénérer via l'API "
+"WordPress officielle."
+msgstr ""
+"Les clés de salage sécurisent les cookies d'authentification. Utilisez "
+"l'onglet <strong>\"Clés de salage\"</strong> pour les régénérer via l'API "
+"WordPress officielle."
+
+#: templates-part/llms/tab-content.php:77
 msgid "llms.txt file(s)"
 msgstr "fichier(s) llms.txt"
 
@@ -593,16 +712,20 @@ msgstr "fichier(s) llms.txt"
 msgid "Login Custom"
 msgstr "Connexion personnalisée"
 
-#: inc/Theme/Login/Sections/01-Logo.php:11
-#: inc/Theme/Login/Sections/01-Logo.php:25
+#: inc/Theme/Login/Sections/01-Logo.php:19
+#: inc/Theme/Login/Sections/01-Logo.php:33
 msgid "Logo"
 msgstr "Logo"
 
-#: inc/Theme/Login/Sections/01-Logo.php:33
+#: inc/Theme/Login/Sections/01-Logo.php:41
 msgid "Logo URL"
 msgstr "URL du logo "
 
-#: templates-part/admin/nav-tabs.php:20
+#: inc/Pages/WpConfig.php:98
+msgid "Logs & Debug"
+msgstr "Logs & Debug"
+
+#: templates-part/admin/nav-tabs.php:23
 msgid "Manage Settings"
 msgstr "Gérer les paramètres"
 
@@ -682,43 +805,73 @@ msgstr "Gestion des options à inclure dans le fichier llms.txt."
 msgid "Management of options to be included in the robots.txt file."
 msgstr "Gestion des options à inclure dans le fichier robots.txt."
 
-#: inc/Ui/AdminAjax.php:171
+#: inc/Ui/AdminAjax.php:172
 msgid "Name"
 msgstr "Nom"
 
-#: templates-part/htaccess/tab-content.php:106
+#: templates-part/htaccess/tab-content.php:119
 msgid "No .htaccess fils found."
 msgstr "Aucun fichier .htaccess n'a été trouvé."
 
-#: templates-part/humans/tab-content.php:105
+#: templates-part/humans/tab-content.php:118
 msgid "No humans.txt fils found."
 msgstr "Aucun fichier humans.txt n'a été trouvé."
 
-#: templates-part/llms/tab-content.php:105
+#: templates-part/llms/tab-content.php:118
 msgid "No llms.txt fils found."
 msgstr "Aucun fichier « llms.txt » n'a été trouvé."
 
-#: inc/Theme/Login/Sections/02-Background.php:61
+#: inc/Theme/Login/Sections/02-Background.php:69
 msgid "No Repeat"
 msgstr "Pas de répétition"
 
-#: templates-part/robots/tab-content.php:104
+#: templates-part/robots/tab-content.php:117
 msgid "No robots.txt fils found."
 msgstr "Aucun fichier robots.txt n'a été trouvé."
 
-#: templates-part/security/tab-content.php:107
+#: templates-part/security/tab-content.php:120
 msgid "No security.txt fils found."
 msgstr "Aucun fichier security.txt n'a été trouvé."
 
-#: inc/Theme/Login/Sections/02-Background.php:39
+#: templates-part/wpconfig/nav-tabs.php:28
+msgid "Options"
+msgstr "Options"
+
+#: inc/Pages/WpConfig.php:116
+msgid "Options avancées"
+msgstr "Options avancées"
+
+#: inc/Api/Callbacks/ManagerCallbacks.php:233
+msgid ""
+"Options avancées : mises à jour, cache, cron, mémoire, SSL et révisions."
+msgstr ""
+"Options avancées : mises à jour, cache, cron, mémoire, SSL et révisions."
+
+#: inc/Theme/Login/Sections/02-Background.php:47
 msgid "Original"
 msgstr "Original"
 
-#: inc/Theme/Login/Sections/04-Other.php:11
+#: inc/Theme/Login/Sections/04-Other.php:19
 msgid "Other"
 msgstr "Autre"
 
-#: inc/Core/Check/PhpVersionCheck.php:77
+#: inc/Api/Callbacks/ManagerCallbacks.php:219
+msgid ""
+"Paramètres de connexion à la base de données.<br><strong style=\"color:red\">"
+"Attention :</strong> une valeur incorrecte rend le site inaccessible."
+msgstr ""
+"Paramètres de connexion à la base de données.<br><strong style=\"color:red\">"
+"Attention :</strong> une valeur incorrecte rend le site inaccessible."
+
+#: inc/Api/Callbacks/ManagerCallbacks.php:192
+msgid ""
+"Paramètres de debug et de journalisation WordPress.<br><strong style=\"color:"
+"red\">Désactivez WP_DEBUG et WP_DEBUG_DISPLAY en production.</strong>"
+msgstr ""
+"Paramètres de debug et de journalisation WordPress.<br><strong style=\"color:"
+"red\">Désactivez WP_DEBUG et WP_DEBUG_DISPLAY en production.</strong>"
+
+#: inc/Core/Check/PhpVersionCheck.php:78
 #, php-format
 msgid ""
 "Please ask your host or server administrator to update to PHP %1s or greater."
@@ -726,23 +879,23 @@ msgstr ""
 "Veuillez demander à votre hébergeur ou à l'administrateur de votre serveur "
 "d'effectuer une mise à jour vers PHP %1s ou supérieur."
 
-#: templates-part/support.php:11
+#: templates-part/support.php:20
 msgid "Plugin Support"
 msgstr "Support du plugin"
 
-#: inc/Ui/AdminAjax.php:250
+#: inc/Ui/AdminAjax.php:258
 msgid "Poor"
 msgstr "Faibles"
 
-#: assets/headers-cache.php:26
+#: assets/headers-cache.php:29
 msgid "Pragma"
 msgstr "Pragma"
 
-#: assets/headers-sec.php:27
+#: assets/headers-sec.php:30
 msgid "Prevents other domains from opening/controlling a window."
 msgstr "Empêche les autres domaines d'ouvrir/contrôler une fenêtre."
 
-#: assets/headers-sec.php:33
+#: assets/headers-sec.php:36
 msgid ""
 "Prevents other domains from reading the response of the resources to which "
 "this header is applied."
@@ -750,7 +903,7 @@ msgstr ""
 "Empêche les autres domaines de lire la réponse des ressources auxquelles cet "
 "en-tête est appliqué."
 
-#: assets/headers-sec.php:57
+#: assets/headers-sec.php:60
 msgid ""
 "Provides a mechanism to allow and deny the use of browser features in its "
 "own frame, and in iframes that it embeds."
@@ -763,15 +916,15 @@ msgstr ""
 msgid "px"
 msgstr "px"
 
-#: inc/Theme/Login/Sections/02-Background.php:62
+#: inc/Theme/Login/Sections/02-Background.php:70
 msgid "Repeat"
 msgstr "Répéter"
 
-#: inc/Theme/Login/Sections/02-Background.php:63
+#: inc/Theme/Login/Sections/02-Background.php:71
 msgid "Repeat Horizontally"
 msgstr "Répéter horizontalement"
 
-#: inc/Theme/Login/Sections/02-Background.php:64
+#: inc/Theme/Login/Sections/02-Background.php:72
 msgid "Repeat Vertically"
 msgstr "Répéter verticalement"
 
@@ -779,31 +932,39 @@ msgstr "Répéter verticalement"
 msgid "Reset"
 msgstr "Réinitialiser"
 
-#: templates-part/htaccess/tab-content.php:99
-#: templates-part/robots/tab-content.php:97
-#: templates-part/humans/tab-content.php:98
-#: templates-part/security/tab-content.php:100
-#: templates-part/llms/tab-content.php:98
+#: templates-part/wpconfig/tab-content.php:183
+msgid "Restaurer"
+msgstr "Restaurer"
+
+#: templates-part/wpconfig/nav-tabs.php:34
+msgid "Restaurer une sauvegarde"
+msgstr "Restaurer une sauvegarde"
+
+#: templates-part/htaccess/tab-content.php:112
+#: templates-part/robots/tab-content.php:110
+#: templates-part/humans/tab-content.php:111
+#: templates-part/security/tab-content.php:113
+#: templates-part/llms/tab-content.php:111
 msgid "Restore"
 msgstr "Restaurer"
 
-#: templates-part/htaccess/nav-tabs.php:21
+#: templates-part/htaccess/nav-tabs.php:24
 msgid "Restore .htaccess"
 msgstr "Restaurer le fichier .htaccess"
 
-#: templates-part/humans/nav-tabs.php:21
+#: templates-part/humans/nav-tabs.php:24
 msgid "Restore humans.txt"
 msgstr "Restaurer humans.txt"
 
-#: templates-part/llms/nav-tabs.php:20
+#: templates-part/llms/nav-tabs.php:23
 msgid "Restore llms.txt"
 msgstr "Restaurer le fichier llms.txt"
 
-#: templates-part/robots/nav-tabs.php:20
+#: templates-part/robots/nav-tabs.php:23
 msgid "Restore robots.txt"
 msgstr "Restaurer robots.txt"
 
-#: templates-part/security/nav-tabs.php:21
+#: templates-part/security/nav-tabs.php:24
 msgid "Restore security.txt"
 msgstr "Restore security.txt"
 
@@ -811,12 +972,38 @@ msgstr "Restore security.txt"
 msgid "Right"
 msgstr "Droit"
 
-#: templates-part/robots/tab-content.php:73
+#: templates-part/robots/tab-content.php:76
 msgid "Robots.txt file(s)"
 msgstr "Fichier(s) Robots.txt"
 
-#: templates-part/header/tab-content.php:24
-#: templates-part/header/nav-tabs.php:20
+#: templates-part/wpconfig/tab-content.php:125
+msgid "Régénérer les clés de salage"
+msgstr "Régénérer les clés de salage"
+
+#: templates-part/wpconfig/tab-content.php:112
+msgid ""
+"Régénérer les clés de salage déconnecte immédiatement TOUS les utilisateurs "
+"connectés (y compris vous-même). Vous devrez vous reconnecter après l "
+"opération."
+msgstr ""
+"Régénérer les clés de salage déconnecte immédiatement TOUS les utilisateurs "
+"connectés (y compris vous-même). Vous devrez vous reconnecter après l "
+"opération."
+
+#: assets/messages/wpconfig.php:24
+msgid "Sauvegarde restaurée avec succès."
+msgstr "Sauvegarde restaurée avec succès."
+
+#: assets/messages/wpconfig.php:26
+msgid "Sauvegarde supprimée."
+msgstr "Sauvegarde supprimée."
+
+#: templates-part/wpconfig/tab-content.php:159
+msgid "Sauvegardes disponibles"
+msgstr "Sauvegardes disponibles"
+
+#: templates-part/header/tab-content.php:27
+#: templates-part/header/nav-tabs.php:23
 msgid "Security headers"
 msgstr "En-têtes de sécurité"
 
@@ -824,23 +1011,23 @@ msgstr "En-têtes de sécurité"
 msgid "Security of options to be included in the security.txt file."
 msgstr "Sécurité des options à inclure dans le fichier security.txt."
 
-#: templates-part/security/tab-content.php:74
+#: templates-part/security/tab-content.php:77
 msgid "security.txt file(s)"
 msgstr "fichier(s) security.txt"
 
-#: assets/headers-information.php:27
+#: assets/headers-information.php:30
 msgid "Server"
 msgstr "Serveur"
 
-#: inc/Ui/Messages.php:56
+#: inc/Ui/Messages.php:57
 msgid "Settings"
 msgstr "Paramètres"
 
-#: inc/Ui/Messages.php:59
+#: inc/Ui/Messages.php:60
 msgid "Settings."
 msgstr "Paramètres."
 
-#: assets/headers-sec.php:93
+#: assets/headers-sec.php:96
 msgid ""
 "Specifies if a cross-domain policy file (crossdomain.xml) is allowed. The "
 "file may define a policy to grant clients, such as Adobe's Flash Player (now "
@@ -857,16 +1044,20 @@ msgstr ""
 "raison de la politique d'origine identique. Pour plus d'informations, voir "
 "la spécification du fichier de politique interdomaines."
 
-#: templates-part/support.php:16
+#: templates-part/support.php:25
 msgid "Support Request"
 msgstr "Demande de support"
 
-#: inc/Theme/Login/Sections/03-Form.php:35
-#: inc/Theme/Login/Sections/04-Other.php:44
+#: templates-part/wpconfig/tab-content.php:185
+msgid "Supprimer"
+msgstr "Supprimer"
+
+#: inc/Theme/Login/Sections/03-Form.php:43
+#: inc/Theme/Login/Sections/04-Other.php:52
 msgid "Text Color"
 msgstr "Couleur du texte"
 
-#: templates-part/llms/tab-content.php:23
+#: templates-part/llms/tab-content.php:26
 msgid ""
 "The llms.txt file lets you describe your site (title, summary, pages, posts) "
 "in a format meant to be read by Large Language Models. See "
@@ -875,11 +1066,11 @@ msgstr ""
 "articles) dans un format destiné à être lu par les grands modèles "
 "linguistiques. Voir "
 
-#: inc/Theme/Login/Sections/01-Logo.php:38
+#: inc/Theme/Login/Sections/01-Logo.php:46
 msgid "The page where your logo will take you."
 msgstr "La page où votre logo vous mènera."
 
-#: assets/headers-sec.php:81
+#: assets/headers-sec.php:84
 msgid ""
 "The X-Download-Options HTTP header indicates that the browser (Internet "
 "Explorer) should not display the option to \"Open\" a file that has been "
@@ -902,7 +1093,15 @@ msgstr ""
 msgid "Top"
 msgstr "Haut"
 
-#: inc/Ui/AdminAjax.php:172
+#: templates-part/wpconfig/tab-content.php:47
+msgid ""
+"Toute modification crée automatiquement une sauvegarde horodatée de wp-"
+"config.php avant l écriture."
+msgstr ""
+"Toute modification crée automatiquement une sauvegarde horodatée de wp-"
+"config.php avant l écriture."
+
+#: inc/Ui/AdminAjax.php:173
 msgid "Type"
 msgstr "Type"
 
@@ -942,39 +1141,43 @@ msgstr "Mise à jour du fichier réussie."
 msgid "Update file: "
 msgstr "Mise à jour du fichier : "
 
-#: templates-part/htaccess/tab-content.php:27
+#: templates-part/htaccess/tab-content.php:30
 msgid "Update Htaccess"
 msgstr "Mise à jour de Htaccess"
 
-#: templates-part/humans/tab-content.php:27
+#: templates-part/humans/tab-content.php:30
 msgid "Update Humans.txt"
 msgstr "Mettre à jour Humans.txt"
 
-#: templates-part/llms/tab-content.php:28
+#: templates-part/llms/tab-content.php:31
 msgid "Update llms.txt"
 msgstr "Mettre à jour le fichier llms.txt"
 
-#: templates-part/robots/tab-content.php:27
+#: templates-part/robots/tab-content.php:30
 msgid "Update Robots.txt"
 msgstr "Mettre à jour Robots.txt"
 
-#: templates-part/security/tab-content.php:27
+#: templates-part/security/tab-content.php:30
 msgid "Update security.txt"
 msgstr "Mise à jour du fichier security.txt"
 
-#: templates-part/admin/tab-content.php:35 templates-part/admin/nav-tabs.php:21
+#: templates-part/admin/tab-content.php:38 templates-part/admin/nav-tabs.php:24
 msgid "Updates"
 msgstr "Mises à jour"
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:245
+#: inc/Api/Callbacks/ManagerCallbacks.php:296
 msgid "Upload Menu"
 msgstr "Menu de téléchargement"
 
-#: inc/Ui/AdminAjax.php:123
+#: templates-part/wpconfig/tab-content.php:140
+msgid "Valeur (masquée)"
+msgstr "Valeur (masquée)"
+
+#: inc/Ui/AdminAjax.php:124
 msgid "Value"
 msgstr "Valeur"
 
-#: inc/Ui/Post.php:137
+#: inc/Ui/Post.php:138
 #, php-format
 msgid ""
 "WARNING: This article is more than %s days old and may no longer be current."
@@ -982,23 +1185,51 @@ msgstr ""
 "AVERTISSEMENT : Cet article date de plus de %s jours et peut ne plus être "
 "d'actualité."
 
-#: assets/headers-information.php:33
+#: inc/Pages/WpConfig.php:71 inc/Pages/WpConfig.php:72
+msgid "WP Config"
+msgstr "WP Config"
+
+#: assets/messages/wpconfig.php:20
+msgid "wp-config.php mis à jour avec succès. Une sauvegarde a été créée."
+msgstr "wp-config.php mis à jour avec succès. Une sauvegarde a été créée."
+
+#: templates-part/wpconfig/tab-content.php:39
+msgid ""
+"wp-config.php n est pas accessible en écriture. Les modifications ne "
+"pourront pas être appliquées."
+msgstr ""
+"wp-config.php n est pas accessible en écriture. Les modifications ne "
+"pourront pas être appliquées."
+
+#: assets/messages/wpconfig.php:28
+msgid ""
+"wp-config.php n est pas accessible en écriture. Vérifiez les permissions du "
+"fichier."
+msgstr ""
+"wp-config.php n est pas accessible en écriture. Vérifiez les permissions du "
+"fichier."
+
+#: inc/Api/FileWpConfig.php:226
+msgid "Write failed."
+msgstr "Échec de l'écriture."
+
+#: assets/headers-information.php:36
 msgid "X AspNet Version"
 msgstr "X Versión de AspNet"
 
-#: assets/headers-information.php:39
+#: assets/headers-information.php:42
 msgid "X AspNetMvc Version"
 msgstr "X Version AspNetMvc"
 
-#: assets/headers-information.php:21
+#: assets/headers-information.php:24
 msgid "X Powered By"
 msgstr "X Powered By"
 
-#: inc/Ui/SocialButtons.php:84
+#: inc/Ui/SocialButtons.php:85
 msgid "Your friend has shared an article you with you."
 msgstr "Votre ami a partagé un article avec vous."
 
-#: inc/Core/Check/PhpVersionCheck.php:74
+#: inc/Core/Check/PhpVersionCheck.php:75
 #, php-format
 #| msgid ""
 #| "Your system is running a very old version of PHP (%s) that is no longer "

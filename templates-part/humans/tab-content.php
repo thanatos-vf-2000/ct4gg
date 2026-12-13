@@ -2,18 +2,21 @@
 /**
  * Template Contents
  *
- * PHP version 7
+ * PHP version 8
  *
  * @category  PHP
  * @package   CT4GGPlugin
  * @author    Franck VANHOUCKE <ct4gg@ginkgos.net>
- * @copyright 2021-2023 Copyright 2023, Inc. All rights reserved.
+ * @copyright 2021-2026 Copyright 2026, Inc. All rights reserved.
  * @license   GNU General Public License version 2 or later
- * @version   1.5.4 GIT:https://github.com/thanatos-vf-2000/ct4gg
+ * @version   1.7.0 GIT:https://github.com/thanatos-vf-2000/ct4gg
  * @link      https://ginkgos.net
+ * @since	  1.5.4
  */
 
-if ( ! defined( 'ABSPATH' ) ) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 use CT4GG\Api\FileHumans;
 ?>
@@ -86,13 +89,23 @@ use CT4GG\Api\FileHumans;
 								$check = '<input type="checkbox" class="radio" value="' . esc_attr( basename( $humans_filename ) ) . '" id="ct4gg-humans" name="ct4gg-humans" />';
 							}
 							$display = '<dt>' . esc_txt( $check ) . '<b>' . esc_html( basename( $humans_filename ) ) . '</b> - ' . esc_html( gmdate( 'Ymd H:i:s.', filemtime( ABSPATH . $humans_filename ) ) ) . '</dt>';
-							
-							$allowed_html = array(  'dt' => array(),
-													'b' => array(),
-													'input' => array( 'type' => true, 'class' => true, 'value' => true, 'id' => true, 'name' => true),
-													'a' => array( 'href' => true, 'target' => true ),
-												);
-							echo wp_kses($display ,$allowed_html );
+
+							$allowed_html = array(
+								'dt'    => array(),
+								'b'     => array(),
+								'input' => array(
+									'type'  => true,
+									'class' => true,
+									'value' => true,
+									'id'    => true,
+									'name'  => true,
+								),
+								'a'     => array(
+									'href'   => true,
+									'target' => true,
+								),
+							);
+							echo wp_kses( $display, $allowed_html );
 						}
 					}
 					submit_button( __( 'Restore', 'ct4gg' ), 'primary', 'submit-humans-restore', false );

@@ -2,19 +2,21 @@
 /**
  * Options
  *
- * PHP version 7
+ * PHP version 8
  *
  * @category  PHP
  * @package   CT4GGPlugin
  * @author    Franck VANHOUCKE <ct4gg@ginkgos.net>
- * @copyright 2021-2023 Copyright 2023, Inc. All rights reserved.
+ * @copyright 2021-2026 Copyright 2026, Inc. All rights reserved.
  * @license   GNU General Public License version 2 or later
- * @version   1.6.0 GIT:https://github.com/thanatos-vf-2000/ct4gg
+ * @version   1.7.0 GIT:https://github.com/thanatos-vf-2000/ct4gg
  * @link      https://ginkgos.net
  * @since     1.0.0
  */
 
-if ( ! defined( 'ABSPATH' ) ) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 return array(
 	'admin_del_logo_wp'                      => false,
@@ -101,4 +103,35 @@ Software: WordPress',
 	'header_sec'                             => true,
 	'header_info'                            => true,
 	'header_cache'                           => true,
+
+	// =========================================================================
+	// WP-CONFIG — valeurs par défaut (ne modifient pas wp-config.php tant que
+	// l'utilisateur n'a pas cliqué "Appliquer").
+	// =========================================================================
+	// Logs & Debug
+	'wpconfig_debug_enable'                  => false,
+	'wpconfig_debug_log'                     => false,
+	'wpconfig_debug_display'                 => false,
+	'wpconfig_script_debug'                  => false,
+	'wpconfig_savequeries'                   => false,
+	// Clés de salage (info uniquement)
+	'wpconfig_salts_info'                    => false,
+	// Base de données
+	'wpconfig_db_name'                       => '',
+	'wpconfig_db_user'                       => '',
+	'wpconfig_db_host'                       => 'localhost',
+	'wpconfig_table_prefix'                  => '',
+	// Options avancées
+	'wpconfig_disallow_file_edit'            => false,
+	'wpconfig_disallow_file_mods'            => false,
+	'wpconfig_automatic_updater_disabled'    => false,
+	'wpconfig_wp_auto_update_core'           => 'minor',
+	'wpconfig_wp_cache'                      => false,
+	'wpconfig_wpcron_disable'                => false,
+	'wpconfig_concatenate_scripts'           => false,
+	'wpconfig_force_ssl_admin'               => false,
+	'wpconfig_wp_memory_limit'               => '256M',
+	'wpconfig_wp_max_memory_limit'           => '512M',
+	'wpconfig_wp_post_revisions'             => '5',
+	'wpconfig_empty_trash_days'              => '30',
 );

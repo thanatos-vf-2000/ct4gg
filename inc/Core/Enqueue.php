@@ -2,15 +2,16 @@
 /**
  * Enqueue file
  *
- * PHP version 7
+ * PHP version 8
  *
  * @category  PHP
  * @package   CT4GGPlugin
  * @author    Franck VANHOUCKE <ct4gg@ginkgos.net>
- * @copyright 2021-2023 Copyright 2023, Inc. All rights reserved.
+ * @copyright 2021-2026 Copyright 2026, Inc. All rights reserved.
  * @license   GNU General Public License version 2 or later
- * @version   1.5.4 GIT:https://github.com/thanatos-vf-2000/ct4gg
+ * @version   1.7.0 GIT:https://github.com/thanatos-vf-2000/ct4gg
  * @link      https://ginkgos.net
+ * @since	  1.5.4
  */
 
 namespace CT4GG\Core;
@@ -34,7 +35,7 @@ class Enqueue {
 
 	public function admin_enqueue() {
 		wp_enqueue_media();
-		
+
 		wp_enqueue_script( 'jquery' );
 		/*
 		wp_dequeue_script( 'jquery' );
@@ -47,7 +48,7 @@ class Enqueue {
 
 		wp_enqueue_style( 'wp-color-picker' );
 		wp_enqueue_script( 'wp-color-picker' );
-		$argsjsheader = array( 
+		$argsjsheader = array(
 			'in_footer' => false,
 			'strategy'  => 'async',
 		);
@@ -55,11 +56,11 @@ class Enqueue {
 		if ( WP_DEBUG ) {
 			wp_enqueue_style( CT4GG_NAME, CT4GG_URL . 'assets/css/admin.css', array(), CT4GG_VERSION );
 			wp_enqueue_script( CT4GG_NAME, CT4GG_URL . 'assets/js/admin.js', array( 'jquery', 'wp-color-picker' ), CT4GG_VERSION, true );
-			wp_enqueue_script( CT4GG_NAME . '-header', CT4GG_URL . 'assets/js/admin-header.js', array( 'jquery' ), CT4GG_VERSION, false);
+			wp_enqueue_script( CT4GG_NAME . '-header', CT4GG_URL . 'assets/js/admin-header.js', array( 'jquery' ), CT4GG_VERSION, false );
 		} else {
 			wp_enqueue_style( CT4GG_NAME, CT4GG_URL . 'assets/css/admin.min.css', array(), CT4GG_VERSION );
 			wp_enqueue_script( CT4GG_NAME, CT4GG_URL . 'assets/js/admin.min.js', array( 'jquery', 'wp-color-picker' ), CT4GG_VERSION, true );
-			wp_enqueue_script( CT4GG_NAME . '-header', CT4GG_URL . 'assets/js/admin-header.min.js', array('jquery' ), CT4GG_VERSION, false);
+			wp_enqueue_script( CT4GG_NAME . '-header', CT4GG_URL . 'assets/js/admin-header.min.js', array( 'jquery' ), CT4GG_VERSION, false );
 		}
 
 		if ( isset( $_SERVER['SCRIPT_NAME'] ) && stripos( sanitize_text_field( wp_unslash( $_SERVER['SCRIPT_NAME'] ) ), strrchr( wp_login_url(), '/' ) ) !== false ) {
@@ -105,5 +106,4 @@ class Enqueue {
 	private static function compress_css( $css ) {
 		return preg_replace( '/\s+/', ' ', $css );
 	}
-
 }

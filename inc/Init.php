@@ -2,15 +2,16 @@
 /**
  * Init file
  *
- * PHP version 7
+ * PHP version 8
  *
  * @category  PHP
  * @package   CT4GGPlugin
  * @author    Franck VANHOUCKE <ct4gg@ginkgos.net>
- * @copyright 2021-2027 Copyright 2027, Inc. All rights reserved.
+ * @copyright 2021-2026 Copyright 2026, Inc. All rights reserved.
  * @license   GNU General Public License version 2 or later
- * @version   1.6.0 GIT:https://github.com/thanatos-vf-2000/ct4gg
+ * @version   1.7.0 GIT:https://github.com/thanatos-vf-2000/ct4gg
  * @link      https://ginkgos.net
+ * @since     1.0.0
  */
 
 namespace CT4GG;
@@ -39,6 +40,7 @@ final class Init {
 			Pages\Llms::class,
 			Pages\Humans::class,
 			Pages\Security::class,
+			Pages\WpConfig::class,
 			Theme\Login::class,
 			Ui\Admin::class,
 			Ui\AdminAjax::class,

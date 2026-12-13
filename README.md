@@ -9,9 +9,9 @@
 Contributors: vanhoucke
 Tags: tools, customiser, homepage, redirect, Jetpack, performance, login, speed, comments, min comments, meta generator, htaccess, cache
 Requires at least: 7.1
-Tested up to: 7.2
+Tested up to: 7.3
 Requires PHP: 8.5
-Stable tag: 1.6.2
+Stable tag: 1.7.0
 License: GPLv2
 
 Wordpress customiser tools for beginer and confirmed users.
@@ -39,6 +39,8 @@ CT4GG is the Wordpress complementary tool which adds additional options. It allo
 * Manage option in .htaccess file (caches and security).
 * Build robots.txt, humans.txt and security.txt
 * Build llms.txt (site description for Large Language Models, see llmstxt.org)
+* Manage wp-config.php constants: debug/logs, salting keys, database, updates, cache, memory and more
+* Salting keys: regeneration via the official WordPress API
 
 ### Please Note
 Adding an additional customization option to help us personalize our sites is a help for everyone. We all seek to hide or personalize options or displays; that's why your feedback is important to me. Thank you for helping me make WordPress the best blogging platform in the world.
@@ -100,7 +102,16 @@ ct4gg is multisite compatible, in case of problem contact me.
 * Management humans.txt,
 * Management security.txt,
 * Management llms.txt,
-* Social media sharing buttons.
+* Social media sharing buttons,
+* Management wp-config.php:
+    Debug & logs (WP_DEBUG, WP_DEBUG_LOG, WP_DEBUG_DISPLAY, SCRIPT_DEBUG, SAVEQUERIES)
+    Salting keys regeneration via WordPress API
+    Database settings (DB_NAME, DB_USER, DB_HOST, table prefix)
+    File edit/modifications lock (DISALLOW_FILE_EDIT, DISALLOW_FILE_MODS)
+    Automatic updates control (WP_AUTO_UPDATE_CORE)
+    Cache, cron, SSL, memory limits, post revisions, trash days
+    Automatic timestamped backup before every write
+    Backup restore and delete
 
 ### Apply changes in the file .htaccess
 1. Activate the settings and save them
@@ -130,6 +141,16 @@ ct4gg is multisite compatible, in case of problem contact me.
 4. click on "Update llms.txt" button
 
 The llms.txt file is a proposed standard ([llmstxt.org](https://llmstxt.org/)) that lets you describe your site in a Markdown file so that Large Language Models can read and understand it more easily.
+
+### Apply changes to wp-config.php =
+1. Go to the "WP Config" menu
+2. In the "Options" tab, configure the desired constants and save the settings
+3. Go back to the "Aperçu wp-config.php" tab
+4. Click "Appliquer les options au wp-config.php" — a timestamped backup is created automatically before any write
+5. To regenerate salting keys, use the "Clés de salage" tab and click the dedicated button (this logs out all users immediately)
+6. To restore a previous version, use the "Restaurer une sauvegarde" tab
+
+**Warning:** wp-config.php changes are applied directly to the file. Always ensure the file is writable and keep a manual backup before making critical changes (database credentials, salting keys).
 
 
 ## new features

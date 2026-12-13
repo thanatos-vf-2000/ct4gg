@@ -2,14 +2,14 @@
 /**
  * Manager Callbacks
  *
- * PHP version 7
+ * PHP version 8
  *
  * @category  PHP
  * @package   CT4GGPlugin
  * @author    Franck VANHOUCKE <ct4gg@ginkgos.net>
  * @copyright 2021-2026 Copyright 2026, Inc. All rights reserved.
  * @license   GNU General Public License version 2 or later
- * @version   1.6.0 GIT:https://github.com/thanatos-vf-2000/ct4gg
+ * @version   1.7.0 GIT:https://github.com/thanatos-vf-2000/ct4gg
  * @link      https://ginkgos.net
  * @since     1.0.0
  */
@@ -69,11 +69,11 @@ class ManagerCallbacks extends BaseController {
 		if ( Options::get_option( 'login_screen_v2' ) === false ) {
 			echo wp_kses(
 				__( 'Manage the screen login <b style="color:red">Old version please use the new version section "Login Custom"</b>.', 'ct4gg' ),
-				[
-					'b' => [
-						'style' => []
-					],
-				]
+				array(
+					'b' => array(
+						'style' => array(),
+					),
+				)
 			);
 		}
 	}
@@ -148,13 +148,13 @@ class ManagerCallbacks extends BaseController {
 	 */
 	public function loginSettingSectionManager() {
 		echo wp_kses(
-				__( 'Manage the screen login <b style="color:blue">New version</b>.<br>After saving the options go to <b>"Appearance (Themes)"</b> and choose <b>"Login Custom"</b> <b style="color:red">or</b> in the menu of <b>this plugin</b> chose <b>"Login Custom"</b>.', 'ct4gg' ),
-				[
-					'b' => [
-						'style' => []
-					],
-				]
-			);
+			__( 'Manage the screen login <b style="color:blue">New version</b>.<br>After saving the options go to <b>"Appearance (Themes)"</b> and choose <b>"Login Custom"</b> <b style="color:red">or</b> in the menu of <b>this plugin</b> chose <b>"Login Custom"</b>.', 'ct4gg' ),
+			array(
+				'b' => array(
+					'style' => array(),
+				),
+			)
+		);
 	}
 
 	/**
@@ -164,13 +164,13 @@ class ManagerCallbacks extends BaseController {
 	 */
 	public function socialbuttonsSettingSectionManager() {
 		echo wp_kses(
-				__( 'Management of options for Social Buttons.<br>This will create a WordPress shortcode <b style="color:blue">[ct4gg_social]</b>.', 'ct4gg' ),
-				[
-					'b' => [
-						'style' => []
-					],
-				]
-			);
+			__( 'Management of options for Social Buttons.<br>This will create a WordPress shortcode <b style="color:blue">[ct4gg_social]</b>.', 'ct4gg' ),
+			array(
+				'b' => array(
+					'style' => array(),
+				),
+			)
+		);
 	}
 
 	/**
@@ -180,6 +180,57 @@ class ManagerCallbacks extends BaseController {
 	 */
 	public function adminHeaderCheckManager() {
 		esc_html_e( 'Management of options for headers check (Security, Information and cache).', 'ct4gg' );
+	}
+
+	/**
+	 * Function wpConfigLogsSectionManager
+	 *
+	 * @return message
+	 */
+	public function wpConfigLogsSectionManager() {
+		echo wp_kses(
+			__( 'Paramètres de debug et de journalisation WordPress.<br><strong style="color:red">Désactivez WP_DEBUG et WP_DEBUG_DISPLAY en production.</strong>', 'ct4gg' ),
+			array(
+				'br'     => array(),
+				'strong' => array( 'style' => array() ),
+			)
+		);
+	}
+
+	/**
+	 * Function wpConfigSaltsSectionManager
+	 *
+	 * @return message
+	 */
+	public function wpConfigSaltsSectionManager() {
+		echo wp_kses(
+			__( 'Les clés de salage sécurisent les cookies d\'authentification. Utilisez l\'onglet <strong>"Clés de salage"</strong> pour les régénérer via l\'API WordPress officielle.', 'ct4gg' ),
+			array( 'strong' => array() )
+		);
+	}
+
+	/**
+	 * Function wpConfigDbSectionManager
+	 *
+	 * @return message
+	 */
+	public function wpConfigDbSectionManager() {
+		echo wp_kses(
+			__( 'Paramètres de connexion à la base de données.<br><strong style="color:red">Attention :</strong> une valeur incorrecte rend le site inaccessible.', 'ct4gg' ),
+			array(
+				'br'     => array(),
+				'strong' => array( 'style' => array() ),
+			)
+		);
+	}
+
+	/**
+	 * Function wpConfigAdvancedSectionManager
+	 *
+	 * @return message
+	 */
+	public function wpConfigAdvancedSectionManager() {
+		esc_html_e( 'Options avancées : mises à jour, cache, cron, mémoire, SSL et révisions.', 'ct4gg' );
 	}
 
 	/**

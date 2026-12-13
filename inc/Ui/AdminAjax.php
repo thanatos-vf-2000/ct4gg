@@ -2,15 +2,16 @@
 /**
  * Admin Ajax
  *
- * PHP version 7
+ * PHP version 8
  *
  * @category  PHP
  * @package   CT4GGPlugin
  * @author    Franck VANHOUCKE <ct4gg@ginkgos.net>
- * @copyright 2021-2023 Copyright 2023, Inc. All rights reserved.
+ * @copyright 2021-2026 Copyright 2026, Inc. All rights reserved.
  * @license   GNU General Public License version 2 or later
- * @version   1.5.4 GIT:https://github.com/thanatos-vf-2000/ct4gg
+ * @version   1.7.0 GIT:https://github.com/thanatos-vf-2000/ct4gg
  * @link      https://ginkgos.net
+ * @since	  1.5.3
  */
 
 namespace CT4GG\ui;
@@ -153,7 +154,7 @@ class AdminAjax extends BaseController {
 							<td>
 			<?php
 			if ( is_array( $header_value ) ) {
-				echo esc_html(  implode( '<br />', array_map( 'esc_txt', $header_value ) )  );
+				echo esc_html( implode( '<br />', array_map( 'esc_txt', $header_value ) ) );
 			} else {
 				echo esc_html( $header_value );
 			}
@@ -205,19 +206,26 @@ class AdminAjax extends BaseController {
 				$description = $value['description'] . '<br><a href="' . $value['link'] . '" target="_blank"><code>' . $key . '</code></a>';
 			}
 
-			$linetab =  '<tr>
-                            <td ' .  $css_name  . '>' .  $name  . ' </td>
-                            <td> ' .  $type  . '</td>
-                            <td> ' .  $description  . '</td>
-                        </tr>' ;
-			$allowed_html = array(  'tr' => array(),
-									'td' => array( 'style' => true, 'class' => true), 
-									'br' => array(), 
-									'code' => array(),
-									'span' => array( 'class' => true ),
-									'a' => array( 'href' => true, 'target' => true ),
-								);
-			echo wp_kses($linetab ,$allowed_html );
+			$linetab      = '<tr>
+                            <td ' . $css_name . '>' . $name . ' </td>
+                            <td> ' . $type . '</td>
+                            <td> ' . $description . '</td>
+                        </tr>';
+			$allowed_html = array(
+				'tr'   => array(),
+				'td'   => array(
+					'style' => true,
+					'class' => true,
+				),
+				'br'   => array(),
+				'code' => array(),
+				'span' => array( 'class' => true ),
+				'a'    => array(
+					'href'   => true,
+					'target' => true,
+				),
+			);
+			echo wp_kses( $linetab, $allowed_html );
 		}
 		?>
 				</tbody>

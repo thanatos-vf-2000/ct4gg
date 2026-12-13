@@ -2,17 +2,19 @@
 /**
  * Default options
  *
- * PHP version 7
+ * PHP version 8
  *
  * @category  PHP
  * @package   CT4GGPlugin
  * @author    Franck VANHOUCKE <ct4gg@ginkgos.net>
- * @copyright 2021-2023 Copyright 2023, Inc. All rights reserved.
+ * @copyright 2021-2026 Copyright 2026, Inc. All rights reserved.
  * @license   GNU General Public License version 2 or later
- * @version   1.6.0 GIT:https://github.com/thanatos-vf-2000/ct4gg
+ * @version   1.7.0 GIT:https://github.com/thanatos-vf-2000/ct4gg
  * @link      https://ginkgos.net
  */
-if ( ! defined( 'ABSPATH' ) ) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 return array(
 	'admin_del_logo_wp'                      => array(
@@ -435,5 +437,158 @@ return array(
 		'message' => ct4gg_t( 'Check cache header site: Cache-Control, Pragma, Last-Modified, Expires, ETag.', 'ct4gg' ),
 		'section' => CT4GG_NAME . '_header_check',
 		'type'    => 'checkboxField',
+	),
+
+	// =========================================================================
+	// WP-CONFIG — Logs & Debug
+	// =========================================================================
+	'wpconfig_debug_enable'                  => array(
+		'title'   => ct4gg_t( 'WP_DEBUG', 'ct4gg' ),
+		'message' => ct4gg_t( 'Active le mode debug de WordPress. À désactiver en production.', 'ct4gg' ),
+		'section' => CT4GG_NAME . '_wpconfig_logs',
+		'type'    => 'checkboxField',
+	),
+	'wpconfig_debug_log'                     => array(
+		'title'   => ct4gg_t( 'WP_DEBUG_LOG', 'ct4gg' ),
+		'message' => ct4gg_t( 'Enregistre les erreurs PHP dans /wp-content/debug.log.', 'ct4gg' ),
+		'section' => CT4GG_NAME . '_wpconfig_logs',
+		'type'    => 'checkboxField',
+	),
+	'wpconfig_debug_display'                 => array(
+		'title'   => ct4gg_t( 'WP_DEBUG_DISPLAY', 'ct4gg' ),
+		'message' => ct4gg_t( 'Affiche les erreurs à l\'écran. Désactiver en production.', 'ct4gg' ),
+		'section' => CT4GG_NAME . '_wpconfig_logs',
+		'type'    => 'checkboxField',
+	),
+	'wpconfig_script_debug'                  => array(
+		'title'   => ct4gg_t( 'SCRIPT_DEBUG', 'ct4gg' ),
+		'message' => ct4gg_t( 'Force l\'utilisation des versions non-minifiées des scripts (.dev.js / .dev.css).', 'ct4gg' ),
+		'section' => CT4GG_NAME . '_wpconfig_logs',
+		'type'    => 'checkboxField',
+	),
+	'wpconfig_savequeries'                   => array(
+		'title'   => ct4gg_t( 'SAVEQUERIES', 'ct4gg' ),
+		'message' => ct4gg_t( 'Enregistre toutes les requêtes SQL dans $wpdb->queries. Impact performance — désactiver en production.', 'ct4gg' ),
+		'section' => CT4GG_NAME . '_wpconfig_logs',
+		'type'    => 'checkboxField',
+	),
+
+	// =========================================================================
+	// WP-CONFIG — Clés de salage (affichage informatif uniquement — régénération via bouton dédié)
+	// =========================================================================
+	'wpconfig_salts_info'                    => array(
+		'title'   => ct4gg_t( 'Régénération des clés', 'ct4gg' ),
+		'message' => ct4gg_t( 'Utilisez l\'onglet "Clés de salage" pour régénérer AUTH_KEY, SECURE_AUTH_KEY, LOGGED_IN_KEY, NONCE_KEY et leurs sels via l\'API WordPress.', 'ct4gg' ),
+		'section' => CT4GG_NAME . '_wpconfig_salts',
+		'type'    => 'checkboxField',
+	),
+
+	// =========================================================================
+	// WP-CONFIG — Base de données
+	// =========================================================================
+	'wpconfig_db_name'                       => array(
+		'title'   => ct4gg_t( 'DB_NAME', 'ct4gg' ),
+		'message' => ct4gg_t( 'Nom de la base de données WordPress.', 'ct4gg' ),
+		'section' => CT4GG_NAME . '_wpconfig_db',
+		'type'    => 'textField',
+	),
+	'wpconfig_db_user'                       => array(
+		'title'   => ct4gg_t( 'DB_USER', 'ct4gg' ),
+		'message' => ct4gg_t( 'Utilisateur de la base de données.', 'ct4gg' ),
+		'section' => CT4GG_NAME . '_wpconfig_db',
+		'type'    => 'textField',
+	),
+	'wpconfig_db_host'                       => array(
+		'title'   => ct4gg_t( 'DB_HOST', 'ct4gg' ),
+		'message' => ct4gg_t( 'Hôte MySQL, ex: localhost ou 127.0.0.1:3306.', 'ct4gg' ),
+		'section' => CT4GG_NAME . '_wpconfig_db',
+		'type'    => 'textField',
+	),
+	'wpconfig_table_prefix'                  => array(
+		'title'   => ct4gg_t( '$table_prefix', 'ct4gg' ),
+		'message' => ct4gg_t( 'Préfixe des tables WordPress, ex: wp_. Modifier uniquement si vous avez déjà renommé les tables en base.', 'ct4gg' ),
+		'section' => CT4GG_NAME . '_wpconfig_db',
+		'type'    => 'textField',
+	),
+
+	// =========================================================================
+	// WP-CONFIG — Options avancées
+	// =========================================================================
+	'wpconfig_disallow_file_edit'            => array(
+		'title'   => ct4gg_t( 'DISALLOW_FILE_EDIT', 'ct4gg' ),
+		'message' => ct4gg_t( 'Désactive l\'éditeur de thème et de plugin dans l\'administration WordPress.', 'ct4gg' ),
+		'section' => CT4GG_NAME . '_wpconfig_advanced',
+		'type'    => 'checkboxField',
+	),
+	'wpconfig_disallow_file_mods'            => array(
+		'title'   => ct4gg_t( 'DISALLOW_FILE_MODS', 'ct4gg' ),
+		'message' => ct4gg_t( 'Bloque toutes les modifications de fichiers depuis l\'administration (mises à jour plugins, thèmes, core).', 'ct4gg' ),
+		'section' => CT4GG_NAME . '_wpconfig_advanced',
+		'type'    => 'checkboxField',
+	),
+	'wpconfig_automatic_updater_disabled'    => array(
+		'title'   => ct4gg_t( 'AUTOMATIC_UPDATER_DISABLED', 'ct4gg' ),
+		'message' => ct4gg_t( 'Désactive complètement le système de mises à jour automatiques.', 'ct4gg' ),
+		'section' => CT4GG_NAME . '_wpconfig_advanced',
+		'type'    => 'checkboxField',
+	),
+	'wpconfig_wp_auto_update_core'           => array(
+		'title'   => ct4gg_t( 'WP_AUTO_UPDATE_CORE', 'ct4gg' ),
+		'message' => ct4gg_t( 'Contrôle les mises à jour automatiques du cœur WordPress.', 'ct4gg' ),
+		'section' => CT4GG_NAME . '_wpconfig_advanced',
+		'type'    => 'listField',
+		'choices' => array(
+			'false' => ct4gg_t( 'Désactivé (false)', 'ct4gg' ),
+			'minor' => ct4gg_t( 'Mises à jour mineures seulement (minor)', 'ct4gg' ),
+			'true'  => ct4gg_t( 'Toutes les mises à jour (true)', 'ct4gg' ),
+		),
+	),
+	'wpconfig_wp_cache'                      => array(
+		'title'   => ct4gg_t( 'WP_CACHE', 'ct4gg' ),
+		'message' => ct4gg_t( 'Active la mise en cache (nécessite un plugin cache compatible).', 'ct4gg' ),
+		'section' => CT4GG_NAME . '_wpconfig_advanced',
+		'type'    => 'checkboxField',
+	),
+	'wpconfig_wpcron_disable'                => array(
+		'title'   => ct4gg_t( 'DISABLE_WP_CRON', 'ct4gg' ),
+		'message' => ct4gg_t( 'Désactive le cron interne WordPress. À utiliser avec un vrai cron système (crontab).', 'ct4gg' ),
+		'section' => CT4GG_NAME . '_wpconfig_advanced',
+		'type'    => 'checkboxField',
+	),
+	'wpconfig_concatenate_scripts'           => array(
+		'title'   => ct4gg_t( 'CONCATENATE_SCRIPTS', 'ct4gg' ),
+		'message' => ct4gg_t( 'false = désactive la concaténation des scripts JS dans l\'admin (utile pour le debug).', 'ct4gg' ),
+		'section' => CT4GG_NAME . '_wpconfig_advanced',
+		'type'    => 'checkboxField',
+	),
+	'wpconfig_force_ssl_admin'               => array(
+		'title'   => ct4gg_t( 'FORCE_SSL_ADMIN', 'ct4gg' ),
+		'message' => ct4gg_t( 'Force HTTPS pour toutes les pages d\'administration WordPress.', 'ct4gg' ),
+		'section' => CT4GG_NAME . '_wpconfig_advanced',
+		'type'    => 'checkboxField',
+	),
+	'wpconfig_wp_memory_limit'               => array(
+		'title'   => ct4gg_t( 'WP_MEMORY_LIMIT', 'ct4gg' ),
+		'message' => ct4gg_t( 'Limite mémoire PHP pour WordPress côté public, ex: 256M.', 'ct4gg' ),
+		'section' => CT4GG_NAME . '_wpconfig_advanced',
+		'type'    => 'textField',
+	),
+	'wpconfig_wp_max_memory_limit'           => array(
+		'title'   => ct4gg_t( 'WP_MAX_MEMORY_LIMIT', 'ct4gg' ),
+		'message' => ct4gg_t( 'Limite mémoire pour les tâches d\'administration, ex: 512M.', 'ct4gg' ),
+		'section' => CT4GG_NAME . '_wpconfig_advanced',
+		'type'    => 'textField',
+	),
+	'wpconfig_wp_post_revisions'             => array(
+		'title'   => ct4gg_t( 'WP_POST_REVISIONS', 'ct4gg' ),
+		'message' => ct4gg_t( 'Nombre max de révisions par article (ex: 5). Mettre false pour désactiver.', 'ct4gg' ),
+		'section' => CT4GG_NAME . '_wpconfig_advanced',
+		'type'    => 'textField',
+	),
+	'wpconfig_empty_trash_days'              => array(
+		'title'   => ct4gg_t( 'EMPTY_TRASH_DAYS', 'ct4gg' ),
+		'message' => ct4gg_t( 'Nombre de jours avant suppression définitive de la corbeille (ex: 7). 0 = désactive la corbeille.', 'ct4gg' ),
+		'section' => CT4GG_NAME . '_wpconfig_advanced',
+		'type'    => 'textField',
 	),
 );

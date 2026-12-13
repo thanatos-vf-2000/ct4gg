@@ -3,7 +3,7 @@
         'name' => 'thanatos-vf-2000/ct4gg',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => 'c4a8afa5c9fc79fb0adf6829b006a55e28e12c5f',
+        'reference' => 'a066c6064b08fee13247c849c7e40717fd0dc94b',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'thanatos-vf-2000/ct4gg' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => 'c4a8afa5c9fc79fb0adf6829b006a55e28e12c5f',
+            'reference' => 'a066c6064b08fee13247c849c7e40717fd0dc94b',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

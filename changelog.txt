@@ -5,6 +5,21 @@
 This file contains older changelog entries, so we can keep the size of the standard WordPress readme.txt file reasonable.
 For the latest changes, please see the "Changelog" section of the [readme.txt file](https://plugins.svn.wordpress.org/ct4gg/trunk/readme.txt).
 
+= 1.7.0 (2612-SFP1) =
+*Release Date - 13 December 2026*
+
+* Test up Wordpress 7.3-alpha-66007,
+* New - Management of wp-config.php constants directly from the administration:
+    - Debug & logs: WP_DEBUG, WP_DEBUG_LOG, WP_DEBUG_DISPLAY, SCRIPT_DEBUG, SAVEQUERIES,
+    - Salting keys: regeneration via the official WordPress API (AUTH_KEY, SECURE_AUTH_KEY, LOGGED_IN_KEY, NONCE_KEY and their salts),
+    - Database settings: DB_NAME, DB_USER, DB_HOST, $table_prefix,
+    - Security: DISALLOW_FILE_EDIT, DISALLOW_FILE_MODS, FORCE_SSL_ADMIN,
+    - Updates: AUTOMATIC_UPDATER_DISABLED, WP_AUTO_UPDATE_CORE,
+    - Performance: WP_CACHE, DISABLE_WP_CRON, CONCATENATE_SCRIPTS, WP_MEMORY_LIMIT, WP_MAX_MEMORY_LIMIT,
+    - Content: WP_POST_REVISIONS, EMPTY_TRASH_DAYS,
+    - Automatic timestamped backup before every write,
+    - Backup restore and delete from the administration interface.
+
 = 1.6.2 (2610-SFP1) =
 *Release Date - 18 October 2026*
 

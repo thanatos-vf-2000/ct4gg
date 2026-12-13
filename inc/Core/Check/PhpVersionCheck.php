@@ -2,15 +2,16 @@
 /**
  * Check PHP Version
  *
- * PHP version 7
+ * PHP version 8
  *
  * @category  PHP
  * @package   CT4GGPlugin
  * @author    Franck VANHOUCKE <ct4gg@ginkgos.net>
- * @copyright 2021-2023 Copyright 2023, Inc. All rights reserved.
+ * @copyright 2021-2026 Copyright 2026, Inc. All rights reserved.
  * @license   GNU General Public License version 2 or later
- * @version   1.5.4 GIT:https://github.com/thanatos-vf-2000/ct4gg
+ * @version   1.7.0 GIT:https://github.com/thanatos-vf-2000/ct4gg
  * @link      https://ginkgos.net
+ * @since	  1.5.4
  */
 
 namespace CT4GG\Core\Check;
@@ -80,7 +81,7 @@ class PhpVersionCheck {
 		$str .= __( '"What version of PHP Does Support?"', 'ct4gg' );
 		$str .= '</a>';
 		$str .= __( ' for instructions on how to download a previous version of this plugin compatible with PHP %2s.', 'ct4gg' );
-		printf( esc_html( $str ), esc_html( self::$suggested_ver) , esc_html( PHP_VERSION ) );
+		printf( esc_html( $str ), esc_html( self::$suggested_ver ), esc_html( PHP_VERSION ) );
 		?>
 			</p>
 		</div>

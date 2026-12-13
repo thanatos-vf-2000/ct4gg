@@ -2,18 +2,21 @@
 /**
  * Template Contents
  *
- * PHP version 7
+ * PHP version 8
  *
  * @category  PHP
  * @package   CT4GGPlugin
  * @author    Franck VANHOUCKE <ct4gg@ginkgos.net>
  * @copyright 2021-2026 Copyright 2026, Inc. All rights reserved.
  * @license   GNU General Public License version 2 or later
- * @version   1.6.0 GIT:https://github.com/thanatos-vf-2000/ct4gg
+ * @version   1.7.0 GIT:https://github.com/thanatos-vf-2000/ct4gg
  * @link      https://ginkgos.net
+ * @since	  1.6.0
  */
 
-if ( ! defined( 'ABSPATH' ) ) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 use CT4GG\Api\FileLlms;
 ?>
@@ -86,13 +89,23 @@ use CT4GG\Api\FileLlms;
 							} else {
 								$check = '<input type="checkbox" class="radio" value="' . esc_attr( basename( $llms_filename ) ) . '" id="ct4gg-llms" name="ct4gg-llms" />';
 							}
-							$display = '<dt>' . esc_txt( $check ) . '<b>' . esc_html( basename( $llms_filename ) ) . '</b> - ' . esc_html( gmdate( 'Ymd H:i:s.', filemtime( ABSPATH . $llms_filename ) ) ) . '</dt>';
-							$allowed_html = array(  'dt' => array(),
-													'b' => array(),
-													'input' => array( 'type' => true, 'class' => true, 'value' => true, 'id' => true, 'name' => true),
-													'a' => array( 'href' => true, 'target' => true ),
-												);
-							echo wp_kses($display ,$allowed_html );
+							$display      = '<dt>' . esc_txt( $check ) . '<b>' . esc_html( basename( $llms_filename ) ) . '</b> - ' . esc_html( gmdate( 'Ymd H:i:s.', filemtime( ABSPATH . $llms_filename ) ) ) . '</dt>';
+							$allowed_html = array(
+								'dt'    => array(),
+								'b'     => array(),
+								'input' => array(
+									'type'  => true,
+									'class' => true,
+									'value' => true,
+									'id'    => true,
+									'name'  => true,
+								),
+								'a'     => array(
+									'href'   => true,
+									'target' => true,
+								),
+							);
+							echo wp_kses( $display, $allowed_html );
 						}
 					}
 					submit_button( __( 'Restore', 'ct4gg' ), 'primary', 'submit-llms-restore', false );
